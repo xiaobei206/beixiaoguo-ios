@@ -56,9 +56,9 @@ final class Fallback: Sendable {
     }
 
     func took() -> [String] {
-        answers.withLock {
-            defer { $0.asked = [] }
-            return $0.asked
+        answers.withLock { state in
+            defer { state.asked = [] }
+            return state.asked
         }
     }
 
