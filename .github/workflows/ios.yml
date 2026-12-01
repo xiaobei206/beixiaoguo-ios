@@ -38,6 +38,12 @@ jobs:
       - name: Run core unit tests
         run: swift test --package-path KaixinguoKit
 
+      - name: Verify anonymous SDK and CDN playback
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          KX_ONLINE: "1"
+        run: swift test --package-path KaixinguoKit --filter playsOnline
+
       - name: Build iOS Simulator app
         run: |
           xcodebuild build \
