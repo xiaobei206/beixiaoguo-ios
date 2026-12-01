@@ -86,11 +86,18 @@ extension AppModel {
         sp.error = nil
         let catalog = catalog, id = sp.id
         Task {
-            async let s = catalog.getSeries(id)
-            async let e = catalog.listEpisodes(id, options: EpisodeOptions())
+            // Keep both network requests concurrent without async-let teardown.
+            // The latter has triggered a Swift concurrency allocator crash on some toolchains.
+            let seriesTask = Task { try await catalog.getSeries(id) }
+            let episodesTask = Task { try await catalog.listEpisodes(id, options: EpisodeOptions()) }
             let series: Result<Series, Error>, episodes: Result<[Episode], Error>
-            do { series = .success(try await s) } catch { series = .failure(error) }
-            do { episodes = .success(try await e.items) } catch { episodes = .failure(error) }
+            do { series = .success(try await seriesTask.value) } catch { series = .failure(error) }
+            do {
+                let page = try await episodesTask.value
+                episodes = .success(try await page.items)
+            } catch {
+                episodes = .failure(error)
+            }
             sp.loading = false
             switch (series, episodes) {
             case (.failure(let err), _):
