@@ -18,11 +18,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      - name: Install XcodeGen and SVG renderer
+        run: brew install xcodegen librsvg
 
       - name: Generate Xcode project
         run: xcodegen generate
+
+      - name: Generate app icon
+        run: ./scripts/generate-icon.sh
 
       - name: Resolve Swift packages
         run: xcodebuild -resolvePackageDependencies -project Beixiaoguo.xcodeproj -scheme Beixiaoguo
