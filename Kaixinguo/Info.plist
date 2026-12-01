@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+<key>CFBundleDisplayName</key><string>贝小果</string>
+<key>ITSAppUsesNonExemptEncryption</key><false/>
+<key>UIBackgroundModes</key><array><string>audio</string></array>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+<key>NSLocalNetworkUsageDescription</key><string>允许贝小果在同一 Wi-Fi 网络上通过 AirPlay 播放视频，并连接局域网签名服务。</string>
+</dict></plist>
