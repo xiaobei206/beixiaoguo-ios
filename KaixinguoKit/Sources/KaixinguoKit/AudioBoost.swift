@@ -1,4 +1,4 @@
-import AVFoundation
+@preconcurrency import AVFoundation
 import MediaToolbox
 import Synchronization
 
@@ -36,14 +36,14 @@ final class AudioBoost: Sendable {
             version: kMTAudioProcessingTapCallbacksVersion_0,
             clientInfo: Unmanaged.passRetained(self).toOpaque(),
             init: tapInit, finalize: tapFinalize, prepare: tapPrepare, unprepare: nil, process: tapProcess)
-        var tap: MTAudioProcessingTap?
+        var tap: Unmanaged<MTAudioProcessingTap>?
         let status = MTAudioProcessingTapCreate(kCFAllocatorDefault, &callbacks,
                                                 kMTAudioProcessingTapCreationFlag_PostEffects, &tap)
         guard status == noErr, let tap else {
             Unmanaged.passUnretained(self).release() // the tap that would have
             return nil
         }
-        return tap
+        return tap.takeRetainedValue()
     }
 
     fileprivate static func from(_ tap: MTAudioProcessingTap) -> AudioBoost {
