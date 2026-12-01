@@ -32,18 +32,32 @@ final class AudioBoost: Sendable {
     }
 
     private func makeTap() -> MTAudioProcessingTap? {
+        let clientInfo = Unmanaged.passRetained(self).toOpaque()
         var callbacks = MTAudioProcessingTapCallbacks(
             version: kMTAudioProcessingTapCallbacksVersion_0,
-            clientInfo: Unmanaged.passRetained(self).toOpaque(),
+            clientInfo: clientInfo,
             init: tapInit, finalize: tapFinalize, prepare: tapPrepare, unprepare: nil, process: tapProcess)
+        #if compiler(>=6.3)
+        // Newer Apple SDK overlays import this CF output as a managed value.
+        var tap: MTAudioProcessingTap?
+        let status = MTAudioProcessingTapCreate(kCFAllocatorDefault, &callbacks,
+                                                kMTAudioProcessingTapCreationFlag_PostEffects, &tap)
+        guard status == noErr, let tap else {
+            Unmanaged<AudioBoost>.fromOpaque(clientInfo).release()
+            return nil
+        }
+        return tap
+        #else
+        // Older SDK overlays expose the retained CF output through Unmanaged.
         var tap: Unmanaged<MTAudioProcessingTap>?
         let status = MTAudioProcessingTapCreate(kCFAllocatorDefault, &callbacks,
                                                 kMTAudioProcessingTapCreationFlag_PostEffects, &tap)
         guard status == noErr, let tap else {
-            Unmanaged.passUnretained(self).release() // the tap that would have
+            Unmanaged<AudioBoost>.fromOpaque(clientInfo).release()
             return nil
         }
         return tap.takeRetainedValue()
+        #endif
     }
 
     fileprivate static func from(_ tap: MTAudioProcessingTap) -> AudioBoost {
