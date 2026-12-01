@@ -7,4 +7,5 @@
 <key>UIBackgroundModes</key><array><string>audio</string></array>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 <key>NSLocalNetworkUsageDescription</key><string>允许贝小果在同一 Wi-Fi 网络上通过 AirPlay 播放视频，并连接局域网签名服务。</string>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>com.xiaobei206.beixiaoguo</string><key>CFBundleURLSchemes</key><array><string>beixiaoguo</string></array></dict></array>
 </dict></plist>
