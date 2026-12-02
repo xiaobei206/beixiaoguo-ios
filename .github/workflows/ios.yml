@@ -14,9 +14,18 @@ permissions:
 jobs:
   build:
     runs-on: macos-26
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Read release version
+        id: meta
+        shell: bash
+        run: |
+          VERSION="$(tr -d '[:space:]' < .release-version)"
+          [[ "$VERSION" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Show Apple toolchain
         run: |
@@ -63,24 +72,26 @@ jobs:
             CODE_SIGNING_ALLOWED=NO
 
       - name: Package build artifacts
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
         run: |
-          ditto -c -k --sequesterRsrc --keepParent build/Beixiaoguo.xcarchive Beixiaoguo-v1.0.0-unsigned.xcarchive.zip
-          ditto -c -k --sequesterRsrc --keepParent build/DerivedData/Build/Products/Debug-iphonesimulator/Beixiaoguo.app Beixiaoguo-v1.0.0-iOS-Simulator.app.zip
-          shasum -a 256 Beixiaoguo-v1.0.0-unsigned.xcarchive.zip Beixiaoguo-v1.0.0-iOS-Simulator.app.zip > SHA256SUMS.txt
+          ditto -c -k --sequesterRsrc --keepParent build/Beixiaoguo.xcarchive "Beixiaoguo-v${VERSION}-unsigned.xcarchive.zip"
+          ditto -c -k --sequesterRsrc --keepParent build/DerivedData/Build/Products/Debug-iphonesimulator/Beixiaoguo.app "Beixiaoguo-v${VERSION}-iOS-Simulator.app.zip"
+          shasum -a 256 "Beixiaoguo-v${VERSION}-unsigned.xcarchive.zip" "Beixiaoguo-v${VERSION}-iOS-Simulator.app.zip" > SHA256SUMS.txt
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: beixiaoguo-ios-v1.0.0
+          name: beixiaoguo-ios-v${{ steps.meta.outputs.version }}
           path: |
-            Beixiaoguo-v1.0.0-unsigned.xcarchive.zip
-            Beixiaoguo-v1.0.0-iOS-Simulator.app.zip
+            Beixiaoguo-v${{ steps.meta.outputs.version }}-unsigned.xcarchive.zip
+            Beixiaoguo-v${{ steps.meta.outputs.version }}-iOS-Simulator.app.zip
             SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
 
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'publish-release')
     needs: build
     runs-on: macos-26
     steps:
@@ -90,23 +101,25 @@ jobs:
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
-          name: beixiaoguo-ios-v1.0.0
+          name: beixiaoguo-ios-v${{ needs.build.outputs.version }}
           path: release-assets
 
-      - name: Publish first release
+      - name: Publish versioned release
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_SHA: ${{ github.sha }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            echo "v1.0.0 already exists; skipping immutable first release."
+          VERSION="$(tr -d '[:space:]' < .release-version)"
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG already exists; skipping duplicate release."
             exit 0
           fi
-          gh release create v1.0.0 \
+          gh release create "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "贝小果 iOS v1.0.0" \
+            --title "贝小果 iOS $TAG" \
             --notes-file RELEASE_NOTES.md \
-            release-assets/Beixiaoguo-v1.0.0-unsigned.xcarchive.zip \
-            release-assets/Beixiaoguo-v1.0.0-iOS-Simulator.app.zip \
+            "release-assets/Beixiaoguo-v${VERSION}-unsigned.xcarchive.zip" \
+            "release-assets/Beixiaoguo-v${VERSION}-iOS-Simulator.app.zip" \
             release-assets/SHA256SUMS.txt
