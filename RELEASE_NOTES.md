@@ -1,9 +1,9 @@
 # 贝小果 iOS v1.0.2
 
-维护版，基于 SwiftUI、AVFoundation 与自有 openhongguo Swift SDK v1.0.3。
+维护版，基于 SwiftUI、AVFoundation 与自有 openhongguo Swift SDK v1.0.4。
 
 ## 本次更新
-- Swift Package 精确依赖升级至 openhongguo v1.0.3；SwiftPM 从 GitHub Release 下载对应 XCFramework 并验证 SHA-256 checksum。
+- Swift Package 精确依赖升级至 openhongguo v1.0.4；SwiftPM 从 GitHub Release 下载对应 XCFramework 并验证 SHA-256 checksum。
 - 同步 SDK `fallback_api` 兼容取源：按上游编码候选请求备用流，同清晰度优先 H.264；ByteVC2/VVC-only 模型会明确拒绝并交由其他播放线路回退。
 - 保留现有 iOS 18.0 最低系统要求、AVFoundation 播放器、CENC 源码模块和现有用户数据行为。
 - CI 运行核心测试、真实匿名 SDK/CDN 在线 smoke test、iOS Simulator 构建和 iOS device Archive，并为归档与模拟器包生成 SHA-256。
