@@ -1,3 +1,9 @@
+## v1.0.4 · openhongguo v1.0.5
+
+- 同步共享 SDK v1.0.5，增加失败可回滚的手动匿名身份更换。
+- 设置中新增手动更换匿名设备入口，同时处理本地 SDK 与可选签名回退客户端。
+- 保留在线匿名 SDK / CDN 播放 smoke test；CI 通过与真实上游播放验收分别记录。
+
 # 贝小果 iOS v1.0.2
 
 维护版，基于 SwiftUI、AVFoundation 与自有 openhongguo Swift SDK v1.0.4。

@@ -1,3 +1,10 @@
+## v1.0.4 · openhongguo v1.0.5 与手动匿名设备管理
+
+- SDK 精确依赖升级到自有正式 Release v1.0.5。
+- 设置新增“更换匿名设备”，同时重置本机 SDK 与已配置的签名回退身份；不删除收藏、历史、播放进度、缓存或签名设置。
+- 重置结果显示在设置页；注册失败时各 SDK 档案会尝试恢复原身份。
+- 保留真实匿名 SDK / CDN playback smoke test。上游在线 smoke 若仍返回 110001，不会通过跳过该测试伪造发布成功。
+
 # 贝小果 iOS
 
 贝小果是独立维护的 iPhone / iPad 短剧浏览与播放客户端。产品功能以 [贝小果 Android](https://github.com/xiaobei206/kaixinguo-android) 为准，iOS 交互采用原生 SwiftUI 与 AVFoundation 实现。
