@@ -16,6 +16,7 @@ public protocol Catalog: Sendable {
     func seasons(_ seriesId: String) async throws -> Album
     func shortRank(_ query: ShortRankQuery) async throws -> ShortRanking
     func resolvePlayback(_ episodeId: String) async throws -> PlaybackResult
+    func resetDevice() async throws
 }
 
 extension OpenhongguoClient: Catalog {}
