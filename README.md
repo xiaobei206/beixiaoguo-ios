@@ -12,7 +12,7 @@
 
 实际可用性仍受服务端匿名权限、内容上下架及媒体格式影响。
 
-## v1.0.1 — SDK v1.0.2
+## v1.0.2 — SDK v1.0.3
 
 - SwiftPM 精确锁定自有正式 SDK v1.0.2，下载 GitHub Release 的 XCFramework 并验证 SHA-256 checksum。
 - 同步 V5 播放请求参数、分集内容类型、设备画像与签名请求头；保留现有 AVFoundation 播放器和 CENC 模块。
@@ -21,7 +21,7 @@
 
 ## SDK
 
-仅使用自有正式 SDK [xiaobei206/openhongguo](https://github.com/xiaobei206/openhongguo) 的 Swift Package 1.0.2，不引用上游维护者的分支或滚动 main。SwiftPM 会从该版本 Release 下载 XCFramework，并校验包内 SHA-256 checksum。
+仅使用自有正式 SDK [xiaobei206/openhongguo](https://github.com/xiaobei206/openhongguo) 的 Swift Package 1.0.3，不引用上游维护者的分支或滚动 main。SwiftPM 会从该版本 Release 下载 XCFramework，并校验包内 SHA-256 checksum。
 
 ## 构建
 
