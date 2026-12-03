@@ -72,6 +72,8 @@ final class FakeCatalog: Catalog {
 
     func shortRank(_ query: ShortRankQuery) async throws -> ShortRanking { ShortRanking() }
 
+    func resetDevice() async throws { note("resetDevice") }
+
     func resolvePlayback(_ episodeId: String) async throws -> PlaybackResult {
         note("resolve:\(episodeId)")
         throw OpenhongguoError(code: .anonymousLimited, message: "limited")
