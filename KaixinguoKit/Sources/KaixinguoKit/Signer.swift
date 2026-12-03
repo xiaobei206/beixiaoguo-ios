@@ -121,6 +121,16 @@ public final class FallbackCatalog: Catalog {
 
     // MARK: - Catalog
 
+    /// Replaces both independently stored anonymous profiles: the built-in
+    /// signer and, when configured, the signing-service fallback client.
+    public func resetDevice() async throws {
+        let remote = state.withLock { $0.remote }
+        try await local.resetDevice()
+        if let remote {
+            try await remote.resetDevice()
+        }
+    }
+
     public func resolvePlayback(_ episodeId: String) async throws -> PlaybackResult {
         try await call { try await $0.resolvePlayback(episodeId) }
     }
