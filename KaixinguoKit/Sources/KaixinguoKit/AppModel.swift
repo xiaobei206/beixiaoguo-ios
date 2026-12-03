@@ -107,14 +107,17 @@ public final class AppModel {
     /// when the model has another.
     public var signing: FallbackCatalog? { catalog as? FallbackCatalog }
 
+    /// Last manual identity replacement result, included in the settings UI.
+    public private(set) var identityResetStatus = "尚未手动更换匿名设备"
+
     /// Explicitly replaces the local anonymous SDK profile and the
     /// independently stored signer-fallback profile, when configured.
     public func resetAnonymousDevice() async throws {
         do {
             try await catalog.resetDevice()
-            appendDiagnostic("手动更换匿名身份成功（已配置的本地与签名回退身份）")
+            identityResetStatus = "手动更换匿名身份成功（已配置的本地与签名回退身份）"
         } catch {
-            appendDiagnostic("手动更换匿名身份失败：\\(error.localizedDescription)")
+            identityResetStatus = "手动更换匿名身份失败：\(error.localizedDescription)"
             throw error
         }
     }
