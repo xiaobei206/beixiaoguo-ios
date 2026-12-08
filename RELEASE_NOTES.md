@@ -1,3 +1,10 @@
+## v1.0.6 · openhongguo v1.0.8 HEVC DPB 修复（Build 6）
+
+- SwiftPM 精确依赖升级到自有正式 SDK v1.0.8，使用该版本 Release 的 OpenhongguoCore.xcframework 并校验 checksum。
+- 同步 HEVC VPS/DPB 感知的 level 归一化修复：level 决策同时考虑画面尺寸、帧率与 VPS 声明的解码图像缓冲容量，避免高参考帧 1080p 流被设置为不满足 DPB 要求的 level。
+- 保留 iOS 18.0+ 最低系统目标、SwiftUI/AVFoundation 播放路径、CENC、收藏/历史与手动匿名身份重置；不改播放器控制状态机或本地数据。
+- CI 继续运行 Swift 单测、在线匿名 SDK/CDN smoke test、Simulator 构建、Device Archive 与 SHA-256 校验；真实 iPhone 播放仍需实机验收。
+
 ## v1.0.5 · openhongguo v1.0.6
 
 - 同步共享 SDK v1.0.6：详情、排行、弹幕请求采用原生 V5 签名与请求元数据；播放取源优先 VideoTab 并按 SDK 有界规则回退。
