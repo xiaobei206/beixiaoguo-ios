@@ -1,4 +1,4 @@
-name: iOS CI and Release (openhongguo v1.0.8)
+name: iOS CI and Release (openhongguo v1.1.0)
 
 on:
   push:

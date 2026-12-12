@@ -1,3 +1,10 @@
+## v1.0.7 · 升级 openhongguo v1.1.0（Build 7 · iOS 18.0+）
+
+- SwiftPM 精确依赖升级到自有正式 SDK v1.1.0（源码 commit `a2f0299e02a2a7a83d2a70de2ba3cff377d3c9a9`），下载该版本 XCFramework 并校验 checksum。
+- 保留 iOS 18.0+ 最低系统目标、SwiftUI / AVFoundation、CENC、收藏、观看历史和手动匿名身份恢复逻辑。
+- CI 重新执行 Swift 单测、在线匿名 SDK/CDN smoke test、Simulator 构建、Device Archive 与 SHA-256 校验。
+- CI 通过不代表真实 iPhone 安装、播放、PiP 和连续切集已经实机验收。
+
 ## v1.0.6 · openhongguo v1.0.8 HEVC DPB 修复（Build 6）
 
 - SwiftPM 精确依赖升级到自有正式 SDK v1.0.8，使用该版本 Release 的 OpenhongguoCore.xcframework 并校验 checksum。
