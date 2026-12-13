@@ -5,7 +5,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
-    @Environment(\\.scenePhase) private var scenePhase
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("beixiaoguo.handoff.receiveEnabled") private var handoffReceiveEnabled = false
     @State private var handoffReceiver = PhoneHandoffReceiver()
     @State private var launching = true // until the first frame is up
