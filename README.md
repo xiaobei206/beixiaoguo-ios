@@ -1,3 +1,8 @@
+## v1.0.8 · 手机接力接收（Build 8 · iOS 18.0+）
+
+- 设置新增“接收接力播放”；开启后仅在 App 前台广播 `_kaixinguo-handoff._tcp.` 服务。
+- 接收 protocol v1 的剧集 ID、集数和毫秒进度，并调用现代播放器按本机 SDK 解析剧集；不会接受或转发远端媒体 URL/解密密钥。
+
 ## v1.0.6 · openhongguo v1.0.8 HEVC DPB 修复（Build 6）
 
 - SwiftPM 精确依赖升级到自有正式 SDK v1.0.8，使用该版本 Release 的 OpenhongguoCore.xcframework 并校验 checksum。

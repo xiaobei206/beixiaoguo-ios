@@ -7,6 +7,7 @@ import SwiftUI
 /// not, as it may answer later.
 struct SignerSettingsView: View {
     @Environment(AppModel.self) private var model
+    @AppStorage("beixiaoguo.handoff.receiveEnabled") private var handoffReceiveEnabled = false
     @Environment(\.dismiss) private var dismiss
     @State private var url = ""
     @State private var token = ""
@@ -24,6 +25,11 @@ struct SignerSettingsView: View {
     var body: some View {
         let urlError = checkSignerURL(url)
         Form {
+            Section("设备接力") {
+                Toggle("接收接力播放", isOn: $handoffReceiveEnabled)
+                Text(handoffReceiveEnabled ? "应用在前台时，附近设备可以将剧集、集数和进度接力到本机。" : "关闭时不广播本机接力服务。媒体地址和解密密钥不会通过接力协议传输。")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
             Section("匿名设备") {
                 Button {
                     confirmIdentityReset = true

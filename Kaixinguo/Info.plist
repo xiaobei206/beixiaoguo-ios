@@ -6,6 +6,7 @@
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UIBackgroundModes</key><array><string>audio</string></array>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
-<key>NSLocalNetworkUsageDescription</key><string>允许贝小果在同一 Wi-Fi 网络上通过 AirPlay 播放视频，并连接局域网签名服务。</string>
+<key>NSLocalNetworkUsageDescription</key><string>允许贝小果发现同一局域网中的接力设备，并接收剧集和播放进度。</string>
+<key>NSBonjourServices</key><array><string>_hongguotv._tcp</string><string>_kaixinguo-handoff._tcp</string></array>
 <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>com.xiaobei206.beixiaoguo</string><key>CFBundleURLSchemes</key><array><string>beixiaoguo</string></array></dict></array>
 </dict></plist>
