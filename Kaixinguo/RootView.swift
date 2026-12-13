@@ -62,7 +62,7 @@ struct RootView: View {
                 model.player.play(seriesID, episode, start: Double(positionMs) / 1000.0)
             }
         }
-        handoffReceiver.onError = { message in model.startupError = "接力服务启动失败：" + message }
+        handoffReceiver.onError = { message in NSLog("接力服务启动失败：%@", message) }
         if scenePhase == .active && handoffReceiveEnabled { handoffReceiver.start() }
         else { handoffReceiver.stop() }
     }
