@@ -1,3 +1,9 @@
+## v1.0.10 · 升级 OpenHongGuo v1.1.3（Build 10 · iOS 18.0+）
+
+- SwiftPM 精确依赖升级到自有正式 SDK v1.1.3，并使用对应 GitHub Release 的 XCFramework / checksum。
+- 修复明文 video_tab 视频携带遗留 `gear_des_key` / `check_info` 字段时，被错误识别为 DRM、因缺少内容密钥而无法起播的问题；保留真正加密媒体的 CENC 路径。
+- CI 包含 Swift 单测、在线匿名 SDK/CDN smoke test、模拟器构建、设备归档与 SHA-256 检查。CI 通过不替代真实 iPhone 播放验收。
+
 ## v1.0.7 · 升级 openhongguo v1.1.0（Build 7 · iOS 18.0+）
 
 - SwiftPM 精确依赖升级到自有正式 SDK v1.1.0（源码 commit `a2f0299e02a2a7a83d2a70de2ba3cff377d3c9a9`），下载该版本 XCFramework 并校验 checksum。
