@@ -1,3 +1,9 @@
+## v1.0.10 · OpenHongGuo v1.1.3 明文媒体 DRM 误判修复（Build 10）
+
+- SwiftPM 精确锁定自有正式 SDK v1.1.3，使用该版本 Release 的 OpenhongguoCore.xcframework，并由 SwiftPM 校验 checksum。
+- 修复明文 video_tab 视频因遗留字段 `gear_des_key` / `check_info` 被误识别为 DRM、继而因缺少内容密钥而无法进入播放器的问题；真正加密媒体的标记与 CENC 路径保持不变。
+- CI 验证 SDK 单元测试、在线匿名 SDK smoke test、iOS Simulator 构建、iOS Device Archive 与产物 SHA-256。CI 通过不替代真实 iPhone 的播放、切集、PiP 实机验收。
+
 ## v1.0.8 · 手机接力接收（Build 8 · iOS 18.0+）
 
 - 设置新增“接收接力播放”；开启后仅在 App 前台广播 `_kaixinguo-handoff._tcp.` 服务。
@@ -40,7 +46,7 @@
 
 ## SDK
 
-仅使用自有正式 SDK [xiaobei206/openhongguo](https://github.com/xiaobei206/openhongguo) 的 Swift Package 1.0.8，不引用上游维护者的分支或滚动 main。SwiftPM 会从该版本 Release 下载 XCFramework，并校验包内 SHA-256 checksum。
+仅使用自有正式 SDK [xiaobei206/openhongguo](https://github.com/xiaobei206/openhongguo) 的 Swift Package 1.1.3，不引用上游维护者的分支或滚动 main。SwiftPM 会从该版本 Release 下载 XCFramework，并校验包内 SHA-256 checksum。
 
 ## 构建
 
