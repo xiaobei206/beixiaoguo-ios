@@ -57,9 +57,23 @@ struct RootView: View {
     }
 
     private func syncHandoffReceiver() {
-        handoffReceiver.onPlay = { seriesID, episode, positionMs in
+        handoffReceiver.onPlay = { request, completion in
             Task { @MainActor in
-                model.player.play(seriesID, episode, start: Double(positionMs) / 1000.0)
+                model.player.play(request.seriesID, request.episode, start: Double(request.positionMs) / 1000.0)
+                for _ in 0..<300 {
+                    switch model.player.state {
+                    case .playing:
+                        completion(true, "电视已开始播放第 \(request.episode) 集")
+                        return
+                    case .failed(let message):
+                        completion(false, message)
+                        return
+                    default:
+                        break
+                    }
+                    try? await Task.sleep(nanoseconds: 100_000_000)
+                }
+                completion(false, "播放启动超时，电视未确认开始播放")
             }
         }
         handoffReceiver.onError = { message in NSLog("接力服务启动失败：%@", message) }
