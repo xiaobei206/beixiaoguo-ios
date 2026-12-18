@@ -1,16 +1,16 @@
 import Foundation
 
-struct HandoffPlayRequestV1 {
-    let transferID: String
-    let targetDeviceID: String
-    let seriesID: String
-    let seriesTitle: String
-    let episode: Int
-    let positionMs: Int64
-    let senderName: String
-    let senderDeviceID: String
-    let senderDeviceType: String
-    let senderPlatform: String
+public struct HandoffPlayRequestV1 {
+    public let transferID: String
+    public let targetDeviceID: String
+    public let seriesID: String
+    public let seriesTitle: String
+    public let episode: Int
+    public let positionMs: Int64
+    public let senderName: String
+    public let senderDeviceID: String
+    public let senderDeviceType: String
+    public let senderPlatform: String
 }
 
 struct HandoffDeviceInfoV1 {
