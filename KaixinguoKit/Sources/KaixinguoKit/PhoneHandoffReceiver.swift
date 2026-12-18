@@ -1,7 +1,9 @@
 import Foundation
 import Network
 import Observation
+#if canImport(UIKit)
 import UIKit
+#endif
 import Darwin
 
 public typealias PhoneHandoffCompletion = @MainActor (Bool, String) -> Void
@@ -47,6 +49,14 @@ public final class PhoneHandoffReceiver: @unchecked Sendable {
     private let deviceID: String
     private let shortCode: String
     private var recentTransferIDs: [String] = []
+
+    private var currentDeviceType: String {
+        #if canImport(UIKit)
+        return UIDevice.current.userInterfaceIdiom == .pad ? "tablet" : "phone"
+        #else
+        return "phone"
+        #endif
+    }
 
     public init() {
         let defaults = UserDefaults.standard
@@ -132,7 +142,7 @@ public final class PhoneHandoffReceiver: @unchecked Sendable {
         // A device-info probe is explicitly side-effect-free and never reaches the player.
         if let transferID = HandoffProtocolV1.parseDeviceInfoRequest(line) {
             let model = HandoffDeviceIdentity.currentModelName
-            let type = UIDevice.current.userInterfaceIdiom == .pad ? "tablet" : "phone"
+            let type = currentDeviceType
             let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
             guard let reply = HandoffProtocolV1.encodeDeviceInfoAck(
                 transferID: transferID,
@@ -203,7 +213,7 @@ public final class PhoneHandoffReceiver: @unchecked Sendable {
             message: message,
             deviceID: deviceID,
             displayName: HandoffDeviceIdentity.currentModelName,
-            deviceType: UIDevice.current.userInterfaceIdiom == .pad ? "tablet" : "phone",
+            deviceType: currentDeviceType,
             request: nil
         ) else {
             connection.cancel()
@@ -226,7 +236,7 @@ public final class PhoneHandoffReceiver: @unchecked Sendable {
             message: message,
             deviceID: deviceID,
             displayName: HandoffDeviceIdentity.currentModelName,
-            deviceType: UIDevice.current.userInterfaceIdiom == .pad ? "tablet" : "phone",
+            deviceType: currentDeviceType,
             request: request
         ) else {
             connection.cancel()
